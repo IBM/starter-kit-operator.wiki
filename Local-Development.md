@@ -1,6 +1,6 @@
 # Environment Setup
 
-## Prerequisites
+## Pre-requisites
 
 To run and test the operator locally, you'll need:
 
