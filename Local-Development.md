@@ -4,10 +4,11 @@
 
 To run and test the operator locally, you'll need:
 
+* An OpenShift 4.x cluster where you have Admin privileges.
 * [Go v1.13.x or v1.14.x](https://golang.org/dl/)
 > For macOS, you can get [Homebrew](https://brew.sh/) and install by executing `brew update && brew install go`.
+* `oc` CLI tool. You can install this by going to your cluster's Administrator Web Console, clicking the (?) button at the top right, and clicking `Command Line Tools`.
 * [operator-sdk v0.19.x](https://v0-18-x.sdk.operatorframework.io/docs/install-operator-sdk/).
-* An OpenShift 4.x cluster where you have Admin privileges.
 
 ## Build and Run
 
