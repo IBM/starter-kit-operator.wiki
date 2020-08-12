@@ -10,7 +10,21 @@ To run and test the operator locally, you'll need:
 * `oc` CLI tool. You can install this by going to your cluster's Administrator Web Console, clicking the (?) button at the top right, and clicking `Command Line Tools`.
 * [operator-sdk v0.19.x](https://v0-18-x.sdk.operatorframework.io/docs/install-operator-sdk/).
 
-## Build and Run
+## Makefile
+
+This project contains a Makefile which can be used with the `make` command line tool to facilitate common tasks. On macOS, if you do not have `make` installed, you can install with Homebrew: `brew install make`.
+
+Execute `make` without any arguments to display the help information containing available targets. Many targets can take parameters in the form of `NAME=VALUE` to override defaults. Most targets accept a `NAMESPACE` parameter which should match the project you have set using `oc project`. 
+
+For example, to build the operator image with your own DockerHub image named `jdoe/starter-kit-operator:0.1.0`, execute the following:
+
+`make NAMESPACE=jdoe SKIT_DEPLOYMENT_IMAGE=jdoe/starter-kit-operator:0.1.0 build-image`
+
+Consult the help information for each target to see available parameters. 
+
+When not using the Makefile, make sure to switch to your project first using `oc project <project-name>`.
+
+## Build and Run Locally
 
 1. Clone this repo's source code.
 2. In the repo's root folder, run the following commands:
@@ -18,10 +32,10 @@ To run and test the operator locally, you'll need:
 > * `go mod vendor`
 3. Retrieve your cluster login command by going to the cluster's OpenShift Web Console. Click on your user name in the top right and then click on `Copy Login Command`. Click `Display Token`, copy the `oc login` command and execute it.
 4. In the OpenShift Web Console or via `oc` CLI, create a project for yourself. This is where your CRDs and apps will live.
-5. Switch to your new project: `oc project <project-name>`
-6. Install the StarterKit CRDs: `oc apply -f deploy/crds/devx.ibm.com_starterkits_crd.yaml`
-> If you have `make`, you can instead execute `make install-local`.
-7. Run the Starter Kit Operator locally: `operator-sdk run local --watch-namespace <project-name>`
+5. Install the StarterKit CRDs: `make NAMESPACE=<project-name> install-local` 
+> Without `make`: `oc apply -f deploy/crds/devx.ibm.com_starterkits_crd.yaml`
+6. Run the Starter Kit Operator locally: `make NAMESPACE=<project-name> run-local`
+> Without `make`: `operator-sdk run local --watch-namespace <project-name>`
 
 ## Create a starter kit using your local running operator
 
@@ -29,6 +43,12 @@ This assumes the following:
 * You've made a GitHub personal access token as described in the [readme](https://github.com/IBM/starter-kit-operator/blob/master/README.md) 
 * You're logged into your OpenShift cluster and switched to your project.
 * The operator is running on your local machine.
+
+If you have `make` installed, the easiest way to install a starter kit is by executing:
+
+`make NAMESPACE=<project-name> SKIT_OWNER=<github-id> SKIT_SECRET_KEY_REF_NAME=<secret-name> install-skit`
+
+Otherwise, the following manual steps can be performed:
 
 1. Choose one of the example definitions in the `examples` folder.
 2. Change the `owner` field to your GitHub ID where the repo will be created.
@@ -42,7 +62,11 @@ You should now see some output from the local operator and your app will appear 
 
 This assumes the same setup as when you created the starter kit.
 
-To delete a starter kit, just execute `oc delete -f examples/<chosen-yaml-file>`.
+Using `make`, execute the following:
+
+`make NAMESPACE=<project-name> SKIT_OWNER=<github-id> SKIT_SECRET_KEY_REF_NAME=<secret-name> delete-skit`
+
+To delete a starter kit without using `make`, execute `oc delete -f examples/<chosen-yaml-file>`.
 
 Note that this will not delete the GitHub repo that was created. You must manually delete that repo before you can create the same starter kit again or the operator will fail.
 
