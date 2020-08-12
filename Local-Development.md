@@ -14,7 +14,7 @@ To run and test the operator locally, you'll need:
 
 This project contains a Makefile which can be used with the `make` command line tool to facilitate common tasks. On macOS, if you do not have `make` installed, you can install with Homebrew: `brew install make`.
 
-Execute `make` without any arguments to display the help information containing available targets. Many targets can take parameters in the form of `NAME=VALUE` to override defaults. Most targets accept a `NAMESPACE` parameter which should match the project you have set using `oc project`. 
+Execute `make` without any targets to display the help information describing available targets. Many targets can take parameters in the form of `NAME=VALUE` to override defaults. Most targets accept a `NAMESPACE` parameter which should match the project you have set using `oc project`. 
 
 For example, to build the operator image with your own DockerHub image named `jdoe/starter-kit-operator:0.1.0`, execute the following:
 
