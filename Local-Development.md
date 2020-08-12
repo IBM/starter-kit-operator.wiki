@@ -72,8 +72,9 @@ Note that this will not delete the GitHub repo that was created. You must manual
 
 Alternatively, you can enable dev mode so that the repo gets deleted automatically when the starter kit is deleted.
 
-1. Prior to running the operator locally, set the `DEVX_DEV_MODE` environment variable to `true`.
-2. Start the operator locally as described above.
+1. Ensure your GitHub access token has `delete_repo` privileges.
+2. Prior to running the operator locally, set the `DEVX_DEV_MODE` environment variable to `true`.
+3. Start the operator locally as described above.
 
 # Troubleshooting
 
