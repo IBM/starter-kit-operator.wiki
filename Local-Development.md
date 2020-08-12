@@ -24,7 +24,7 @@ Consult the help information for each target to see available parameters.
 
 When not using the Makefile, make sure to switch to your project first using `oc project <project-name>`.
 
-## Build and Run Locally
+# Build and Run Locally
 
 1. Clone this repo's source code.
 2. In the repo's root folder, run the following commands:
@@ -37,7 +37,7 @@ When not using the Makefile, make sure to switch to your project first using `oc
 6. Run the Starter Kit Operator locally: `make NAMESPACE=<project-name> run-local`
 > Without `make`: `operator-sdk run local --watch-namespace <project-name>`
 
-## Create a starter kit using your local running operator
+## Create a starter kit
 
 This assumes the following:
 * You've made a GitHub personal access token as described in the [readme](https://github.com/IBM/starter-kit-operator/blob/master/README.md) 
@@ -75,6 +75,50 @@ Alternatively, you can enable dev mode so that the repo gets deleted automatical
 1. Ensure your GitHub access token has `delete_repo` privileges.
 2. Prior to running the operator locally, set the `DEVX_DEV_MODE` environment variable to `true`.
 3. Start the operator locally as described above.
+
+# Deploying the operator to a cluster
+
+## Prerequisites
+
+To deploy the operator to an OpenShift cluster, you will need the following (in addition to the requirements specified above for running locally):
+
+1. Logged in via the `oc login` command provided by the cluster.
+2. A public DockerHub account where you can push the operator image.
+3. A local Docker installation.
+
+## Deploying with the Makefile
+
+To deploy the operator to your cluster, perform the following:
+
+1. Build the image and push it to DockerHub: 
+`make NAMESPACE=<project-name> SKIT_DEPLOYMENT_IMAGE=<dockerhub-id>/<image-name>:<tag> build-image`
+2. Install resources into the cluster: 
+`make NAMESPACE=<project-name> SKIT_DEPLOYMENT_IMAGE=<dockerhub-id>/<image-name>:<tag> install`
+
+You should now see the operator appear in your topology in the Developer Dashboard.
+
+## Deploying without the Makefile
+
+If you do not want to use `make`, perform the following manual steps:
+
+1. Build the image: `operator-sdk build <dockerhub-id>/<image-name>:<tag>`
+2. Push the image: `docker push <dockerhub-id>/<image-name>:<tag>`
+3. Modify the `spec.template.spec.containers[0].image` field in `deploy/operator.yaml` to point to your image.
+4. Modify the `subjects` field in `deploy/role_binding.yaml` to point to your namespace.
+5. Execute the following commands:
+> oc apply -f deploy/role.yaml
+
+> oc apply -f deploy/role_binding.yaml
+
+> oc apply -f deploy/service_account.yaml
+
+> oc apply -f deploy/operator.yaml
+
+You should now see the operator appear in your topology in the Developer Dashboard.
+
+## Creating and deleting starter kits using a deployed operator
+
+You can follow the same steps used to create and delete starter kits with a locally-running operator. You do not need to start the operator locally.
 
 # Troubleshooting
 
