@@ -46,7 +46,7 @@ This assumes the following:
 
 If you have `make` installed, the easiest way to install a starter kit is by executing:
 
-`make NAMESPACE=<project-name> SKIT_OWNER=<github-id> SKIT_SECRET_KEY_REF_NAME=<secret-name> install-skit`
+`make NAMESPACE=<project-name> SKIT=<example-skit-yaml-file> SKIT_NAME=<your-skit-name> SKIT_OWNER=<github-id> SKIT_DESCRIPTION=<your-repo-description> SKIT_SECRET_KEY_REF_NAME=<secret-name> SKIT_SECRET_KEY_REF_KEY=<secret-key> install-skit`
 
 Otherwise, the following manual steps can be performed:
 
