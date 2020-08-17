@@ -78,6 +78,28 @@ Alternatively, you can enable dev mode so that the repo gets deleted automatical
 2. Prior to running the operator locally, set the `DEVX_DEV_MODE` environment variable to `true`.
 3. Start the operator locally as described above.
 
+## Debugging
+
+You can run the operator locally with a debugger using the Makefile as follows (consult the Makefile to see how to run it without `make`):
+
+`make NAMESPACE=<project-name> run-debug`
+
+You can then attach a VS Code debugger by adding the following launch configuration in the `.vscode/launch.json` file for the starter kit operator project.
+
+```
+{
+   "name": "Starter Kit Operator Attach Debugger",
+   "type": "go",
+   "request": "attach",
+   "mode": "remote",
+   "remotePath": "${workspaceFolder}",
+   "port": 2345,
+   "host": "127.0.0.1"
+}
+```
+
+After running with this launch configuration, you should see output from the local operator as it continues starting. You can now add breakpoints in the operator code.
+
 # Deploying the operator to a cluster
 
 ## Prerequisites
