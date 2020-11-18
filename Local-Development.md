@@ -102,7 +102,7 @@ After running with this launch configuration, you should see output from the loc
 
 # Deploying the operator to a cluster
 
-## Prerequisites
+## Pre-requisites
 
 To deploy the operator to an OpenShift cluster, you will need the following (in addition to the requirements specified above for running locally):
 
